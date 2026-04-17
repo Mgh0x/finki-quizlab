@@ -1,0 +1,209 @@
+@model StudyForgeAI.ViewModels.QuizResultViewModel
+@{
+    ViewData["Title"] = Model.QuizSet.Title;
+    var orderedQuestions = Model.QuizSet.Questions.OrderBy(x => x.QuestionText).ToList();
+    var sourceCoverage = Model.QuizSet.Document?.ExtractedText?.Length ?? 0;
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Quiz result</span>
+        <h1>@Model.QuizSet.Title</h1>
+    </div>
+    <p class="sf-page-head-copy">
+        Based on <strong>@Model.QuizSet.Document?.FileName</strong> with @orderedQuestions.Count questions at
+        <strong>@Model.QuizSet.Difficulty</strong> difficulty.
+    </p>
+</section>
+
+<div class="sf-meta-strip">
+    <span class="sf-badge">@Model.QuizSet.QuestionType</span>
+    <span class="sf-badge">@Model.QuizSet.Difficulty</span>
+    <span class="sf-badge">@(Model.MultipleChoiceCount) MCQ</span>
+    <span class="sf-muted">@Model.QuizSet.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</span>
+</div>
+
+<section class="sf-quiz-overview">
+    <article class="sf-overview-card">
+        <span>Questions</span>
+        <strong>@orderedQuestions.Count</strong>
+        <small>Questions stored in this quiz set.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Detected concepts</span>
+        <strong>@Model.ConceptCount</strong>
+        <small>Topic sections found in the uploaded source.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Key terms</span>
+        <strong>@Model.KeyTermCount</strong>
+        <small>Common terms found in the source text.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Source coverage</span>
+        <strong>@sourceCoverage.ToString("N0") chars</strong>
+        <small>Normalized source text retained for analysis and regeneration.</small>
+    </article>
+</section>
+
+<div class="d-flex flex-wrap gap-3 mb-4">
+    <a class="btn btn-outline-primary" asp-action="Export" asp-route-id="@Model.QuizSet.Id" asp-route-format="txt">Export TXT</a>
+    <a class="btn btn-outline-primary" asp-action="Export" asp-route-id="@Model.QuizSet.Id" asp-route-format="csv">Export CSV</a>
+    <a class="btn btn-outline-primary" asp-action="Export" asp-route-id="@Model.QuizSet.Id" asp-route-format="json">Export JSON</a>
+    <a class="btn btn-outline-primary" asp-action="Print" asp-route-id="@Model.QuizSet.Id" target="_blank" rel="noopener">Print Sheet</a>
+    <form asp-action="Regenerate" asp-route-id="@Model.QuizSet.Id" method="post" data-loading-form="true">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-primary">Regenerate</button>
+    </form>
+    <button type="button" class="btn btn-light" data-toggle-all-answers="true">Show All Answers</button>
+    <a class="btn btn-light" asp-controller="History" asp-action="Index">Back to History</a>
+</div>
+
+@if (Model.CourseProfile.Topics.Count > 0 || Model.CourseProfile.KeyTerms.Count > 0)
+{
+    <section class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="sf-panel">
+                <div class="sf-panel-header">
+                    <div>
+                <h2>Detected source topics</h2>
+                        <p>@Model.CourseProfile.Summary</p>
+                    </div>
+                </div>
+                <div class="sf-option-list">
+                    @foreach (var topic in Model.CourseProfile.Topics)
+                    {
+                        <div>
+                            <strong>@topic.Title</strong>
+                            <div class="text-muted small">@topic.ContentType</div>
+                            <div>@topic.Excerpt</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="sf-panel">
+                <div class="sf-panel-header">
+                    <div>
+                        <h2>Key terms</h2>
+                        <p>Frequently recurring vocabulary from the uploaded source.</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var term in Model.CourseProfile.KeyTerms)
+                    {
+                        <span class="sf-badge">@term</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<section class="row g-4 pb-5">
+    <div class="col-xl-8">
+        <form class="sf-question-grid" data-quiz-form="true">
+            @for (var index = 0; index < orderedQuestions.Count; index++)
+            {
+                var question = orderedQuestions[index];
+                var collapseId = $"answer-{question.Id}";
+                var name = $"question-{question.Id}";
+
+                <article class="sf-question-card" data-question-card="true" data-correct-answer="@question.CorrectAnswer">
+                    <div class="sf-question-top">
+                        <span class="sf-question-number">Question @(index + 1)</span>
+                        <span class="sf-badge">@question.Difficulty</span>
+                    </div>
+                    <h2>@question.QuestionText</h2>
+                    <div class="sf-option-list sf-option-choices">
+                        @if (!string.IsNullOrWhiteSpace(question.OptionA))
+                        {
+                            <label class="sf-choice-option">
+                                <input type="radio" name="@name" value="A" />
+                                <span><strong>A.</strong> @question.OptionA</span>
+                            </label>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionB))
+                        {
+                            <label class="sf-choice-option">
+                                <input type="radio" name="@name" value="B" />
+                                <span><strong>B.</strong> @question.OptionB</span>
+                            </label>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionC))
+                        {
+                            <label class="sf-choice-option">
+                                <input type="radio" name="@name" value="C" />
+                                <span><strong>C.</strong> @question.OptionC</span>
+                            </label>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionD))
+                        {
+                            <label class="sf-choice-option">
+                                <input type="radio" name="@name" value="D" />
+                                <span><strong>D.</strong> @question.OptionD</span>
+                            </label>
+                        }
+                    </div>
+                    <div class="sf-question-actions">
+                        <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#@collapseId" aria-expanded="false" aria-controls="@collapseId">
+                            Show answer
+                        </button>
+                        <span class="sf-answer-state" data-answer-state="true">Waiting for selection</span>
+                    </div>
+                    <div class="collapse mt-3" id="@collapseId" data-answer-collapse="true">
+                        <div class="sf-answer-panel">
+                            <strong>Correct answer:</strong>
+                            <p>@question.CorrectAnswer</p>
+                            <strong>Explanation:</strong>
+                            <p>@question.Explanation</p>
+                        </div>
+                    </div>
+                </article>
+            }
+        </form>
+    </div>
+    <div class="col-xl-4">
+        <aside class="sf-panel sf-score-panel" data-score-panel="true">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Score</h2>
+                    <p>Select answers to check your result.</p>
+                </div>
+            </div>
+            <div class="sf-score-ring">
+                <strong data-score-percent="true">0%</strong>
+                <span>Current accuracy</span>
+            </div>
+            <div class="sf-score-breakdown">
+                <div>
+                    <span>Correct</span>
+                    <strong data-score-correct="true">0</strong>
+                </div>
+                <div>
+                    <span>Attempted</span>
+                    <strong data-score-attempted="true">0</strong>
+                </div>
+                <div>
+                    <span>Total</span>
+                    <strong>@orderedQuestions.Count</strong>
+                </div>
+            </div>
+            <div class="sf-score-note" data-score-note="true">
+                Start answering to see your score update.
+            </div>
+            <hr />
+            <div class="sf-option-list mt-0">
+                <div>
+                    <strong>Use:</strong>
+                    This page can be used as both a result page and a revision sheet.
+                </div>
+                <div>
+                    <strong>Note:</strong>
+                    Questions, explanations, export, and regeneration are available from the same page.
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>

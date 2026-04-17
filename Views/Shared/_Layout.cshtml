@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="saas">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FINKI QuizLab</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="sf-shell">
+        <div class="sf-ambient" aria-hidden="true">
+            <span class="sf-ambient-orb sf-ambient-orb-one"></span>
+            <span class="sf-ambient-orb sf-ambient-orb-two"></span>
+            <span class="sf-ambient-grid"></span>
+        </div>
+        <header class="sf-navbar">
+            <div class="container-fluid sf-container">
+                <nav class="navbar navbar-expand-lg py-3">
+                    <a class="navbar-brand sf-brand" asp-controller="Home" asp-action="Index">
+                        <span class="sf-brand-mark">FQ</span>
+                        <span>FINKI QuizLab</span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Upload" asp-action="Index">Upload</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="History" asp-action="Index">History</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Course" asp-action="Index">Insights</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="ProjectInfo" asp-action="Index">About</a></li>
+                            <li class="nav-item">
+                                <div class="sf-theme-switcher">
+                                    <label class="sf-theme-label" for="themeSelector">Theme</label>
+                                    <select id="themeSelector" class="form-select form-select-sm sf-theme-select" aria-label="Select theme">
+                                        <option value="saas">Modern SaaS</option>
+                                        <option value="academic">Editorial Warm</option>
+                                        <option value="technical">Technical Dark</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn btn-primary sf-nav-cta" asp-controller="Upload" asp-action="Index">Create Quiz</a>
+                            </li>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Overview">Account</a></li>
+                                <li class="nav-item">
+                                    <div class="sf-user-chip">
+                                        <span class="sf-user-chip-label">Signed in</span>
+                                        <strong>@User.Identity.Name</strong>
+                                    </div>
+                                </li>
+                                <li class="nav-item">
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-primary sf-nav-auth">Sign out</button>
+                                    </form>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-primary sf-nav-auth" asp-controller="Account" asp-action="Login">Sign in</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="btn btn-primary sf-nav-auth" asp-controller="Account" asp-action="Register">Get Started</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="sf-main">
+            <div class="container-fluid sf-container">
+                @RenderBody()
+            </div>
+        </main>
+
+        <footer class="sf-footer">
+            <div class="container-fluid sf-container">
+                <div class="sf-footer-content">
+                    <div class="sf-footer-brand">
+                        <a class="sf-footer-brand-link" asp-controller="Home" asp-action="Index">
+                            <span class="sf-brand-mark">FQ</span>
+                            <span>FINKI QuizLab</span>
+                        </a>
+                        <p>Source-grounded quiz generation for study documents, course PDFs, and reusable revision workflows.</p>
+                        <div class="sf-footer-cta-row">
+                            <a class="btn btn-primary" asp-controller="Upload" asp-action="Index">Create Quiz</a>
+                            <a class="btn btn-light" asp-controller="History" asp-action="Index">Open History</a>
+                        </div>
+                    </div>
+
+                    <div class="sf-footer-nav">
+                        <div class="sf-footer-column">
+                            <span class="sf-footer-heading">Platform</span>
+                            <a asp-controller="Home" asp-action="Index">Dashboard</a>
+                            <a asp-controller="Upload" asp-action="Index">Upload PDF</a>
+                            <a asp-controller="History" asp-action="Index">Quiz History</a>
+                            <a asp-controller="Course" asp-action="Index">Insights</a>
+                        </div>
+
+                        <div class="sf-footer-column">
+                            <span class="sf-footer-heading">Account</span>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a asp-controller="Account" asp-action="Overview">Workspace</a>
+                                <a asp-controller="Account" asp-action="EditProfile">Edit Profile</a>
+                                <a asp-controller="Account" asp-action="ChangePassword">Security</a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Account" asp-action="Login">Sign In</a>
+                                <a asp-controller="Account" asp-action="Register">Create Account</a>
+                                <a asp-controller="Account" asp-action="ForgotPassword">Reset Password</a>
+                            }
+                        </div>
+
+                        <div class="sf-footer-column">
+                            <span class="sf-footer-heading">Project</span>
+                            <a asp-controller="ProjectInfo" asp-action="Index">About Platform</a>
+                            <a asp-controller="Account" asp-action="Overview">Workspace Status</a>
+                            <span class="sf-footer-note">Built by Mehmet Gorkem Hanilci</span>
+                            <span class="sf-footer-note">Index 241601</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sf-footer-bottom">
+                    <span>FINKI QuizLab</span>
+                    <span>Focused study workflows for PDF-based learning.</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="sf-loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="sf-loading-card">
+            <div class="spinner-border text-primary" role="status"></div>
+            <h2>Generating your quiz</h2>
+            <p>Extracting content, shaping the prompt, and validating structured questions.</p>
+            <div class="progress sf-progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" id="loadingProgressBar" role="progressbar" style="width: 12%"></div>
+            </div>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_ToastNotifications")
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

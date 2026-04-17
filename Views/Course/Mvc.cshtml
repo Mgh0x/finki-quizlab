@@ -1,0 +1,37 @@
+@model StudyForgeAI.ViewModels.MvcFlowViewModel
+@{
+    ViewData["Title"] = "MVC Flow";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">MVC architecture</span>
+        <h1>How the application follows the MVC request flow</h1>
+    </div>
+    <p class="sf-page-head-copy">This page explains how requests move through the application from route entry to rendered response.</p>
+</section>
+
+<div class="row g-4 pb-5">
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Request lifecycle</h2>
+            <div class="sf-option-list">
+                @foreach (var step in Model.FlowSteps)
+                {
+                    <div>@step</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Application mapping</h2>
+            <div class="sf-option-list">
+                @foreach (var mapping in Model.ProjectMappings)
+                {
+                    <div><strong>@mapping.Key:</strong> @mapping.Value</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

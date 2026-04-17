@@ -1,0 +1,41 @@
+@model StudyForgeAI.ViewModels.EditProfileViewModel
+@{
+    ViewData["Title"] = "Edit profile";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Profile</span>
+        <h1>Update account details</h1>
+    </div>
+    <p class="sf-page-head-copy">Keep your display name and sign-in email up to date.</p>
+</section>
+
+<section class="row g-4 pb-5">
+    <div class="col-lg-7">
+        <div class="sf-panel">
+            <form asp-action="EditProfile" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="d-flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                    <a class="btn btn-outline-primary" asp-action="Overview">Back to account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

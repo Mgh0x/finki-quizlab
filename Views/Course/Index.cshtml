@@ -1,0 +1,122 @@
+@model StudyForgeAI.ViewModels.CourseIndexViewModel
+@{
+    ViewData["Title"] = "Insights";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Content insights</span>
+        <h1>See how your document library maps to key knowledge areas</h1>
+    </div>
+    <p class="sf-page-head-copy">This workspace surfaces topic coverage, recurring terms, and document clusters based on the PDFs already processed.</p>
+</section>
+
+<section class="sf-history-summary">
+    <article class="sf-overview-card">
+        <span>Uploaded materials</span>
+        <strong>@Model.TotalDocuments</strong>
+        <small>PDF sources currently available for analysis.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Saved quiz sets</span>
+        <strong>@Model.TotalQuizSets</strong>
+        <small>Generated outputs currently linked to those sources.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Detected topic blocks</span>
+        <strong>@Model.TotalDetectedTopics</strong>
+        <small>Topic candidates extracted from the uploaded library.</small>
+    </article>
+</section>
+
+<section class="row g-4 pb-4">
+    <div class="col-xl-8">
+        <div class="sf-panel">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Topic coverage</h2>
+                    <p>Each card reflects how strongly your uploaded content supports that knowledge area.</p>
+                </div>
+            </div>
+            <section class="sf-question-grid">
+                @foreach (var topic in Model.Topics)
+                {
+                    <article class="sf-question-card">
+                        <div class="sf-question-top">
+                            <span class="sf-question-number">@topic.Title</span>
+                            <span class="sf-badge">@topic.Status</span>
+                        </div>
+                        <p>@topic.Summary</p>
+                        <div class="sf-inline-meta mt-3 pt-0 border-0">
+                            <span>Matched materials:</span>
+                            <strong>@topic.MatchingDocumentCount</strong>
+                        </div>
+                        <p class="mb-0">@topic.CoverageNote</p>
+                        <a class="btn btn-outline-primary mt-3" asp-action="@topic.ActionName">Open Topic</a>
+                    </article>
+                }
+            </section>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="sf-panel h-100">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Detected key terms</h2>
+                    <p>Frequent terms pulled from the processed document set.</p>
+                </div>
+            </div>
+            @if (Model.KeyTerms.Count == 0)
+            {
+                <div class="sf-empty-inline">
+                    Upload PDFs to see topic vocabulary appear here.
+                </div>
+            }
+            else
+            {
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var term in Model.KeyTerms)
+                    {
+                        <span class="sf-badge">@term</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="sf-panel pb-5">
+    <div class="sf-panel-header">
+        <div>
+            <h2>Recent material mapping</h2>
+            <p>The latest uploaded sources and the topic cluster they currently align with.</p>
+        </div>
+    </div>
+
+    @if (Model.RecentMaterials.Count == 0)
+    {
+        <div class="sf-empty-state">
+            <h3>No source material yet</h3>
+            <p>Upload a PDF and this page will map it to the most relevant knowledge area.</p>
+            <a class="btn btn-primary" asp-controller="Upload" asp-action="Index">Upload Material</a>
+        </div>
+    }
+    else
+    {
+        <div class="sf-source-stack">
+            @foreach (var material in Model.RecentMaterials)
+            {
+                <article class="sf-source-card">
+                    <div>
+                        <strong>@material.FileName</strong>
+                        <small>@material.Summary</small>
+                    </div>
+                    <div class="text-end">
+                        <span class="sf-badge">@material.BestTopic</span>
+                        <small>@material.QuizSetCount quiz set(s)</small>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

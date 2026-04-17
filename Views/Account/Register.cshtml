@@ -1,0 +1,61 @@
+@model StudyForgeAI.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Create account";
+}
+
+<section class="sf-auth-shell">
+    <div class="sf-auth-panel">
+        <div class="sf-auth-copy">
+            <span class="sf-eyebrow">Workspace setup</span>
+            <h1>Create your FINKI QuizLab account</h1>
+            <p>Start generating grounded quiz sets from PDFs, keep your history organized, and return to the same workspace any time.</p>
+            <div class="sf-auth-points">
+                <div><strong>Secure sign-in</strong><span>Passwords are stored as hashed credentials.</span></div>
+                <div><strong>Persistent access</strong><span>Your account unlocks upload, quiz history, and regeneration flow.</span></div>
+            </div>
+        </div>
+        <div class="sf-panel sf-auth-card">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Create account</h2>
+                    <p>Set up your workspace in under a minute.</p>
+                </div>
+            </div>
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                    <div class="form-text">Use at least 8 characters, including uppercase, lowercase, and a number.</div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Create account</button>
+            </form>
+            <div class="sf-auth-footer">
+                <span>Already have access?</span>
+                <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Sign in</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

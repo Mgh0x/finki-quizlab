@@ -1,0 +1,57 @@
+@model StudyForgeAI.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="sf-auth-shell">
+    <div class="sf-auth-panel">
+        <div class="sf-auth-copy">
+            <span class="sf-eyebrow">Account access</span>
+            <h1>Sign in to your workspace</h1>
+            <p>Access saved quiz history, regenerate documents, and manage your PDF-based study workflow from one place.</p>
+            <div class="sf-auth-points">
+                <div><strong>Private history</strong><span>Your generated sets stay tied to your session.</span></div>
+                <div><strong>Fast re-entry</strong><span>Open previous quiz runs without reuploading the same source.</span></div>
+            </div>
+        </div>
+        <div class="sf-panel sf-auth-card">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Sign in</h2>
+                    <p>Use your email and password to continue.</p>
+                </div>
+            </div>
+            <form asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input asp-for="RememberMe" class="form-check-input" />
+                    <label asp-for="RememberMe" class="form-check-label"></label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Sign in</button>
+            </form>
+            <div class="sf-auth-footer">
+                <span>New here?</span>
+                <a asp-action="Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a>
+            </div>
+            <div class="text-center mt-3">
+                <a asp-action="ForgotPassword">Forgot your password?</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

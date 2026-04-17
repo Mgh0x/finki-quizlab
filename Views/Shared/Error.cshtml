@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="sf-panel text-center py-5">
+    <span class="sf-eyebrow">Something went wrong</span>
+    <h1 class="mt-2">FINKI QuizLab hit an unexpected error.</h1>
+    <p class="text-muted mb-4">Try returning to the dashboard or re-running the last action. If the problem persists, review the application logs for more detail.</p>
+    <div class="d-flex justify-content-center gap-3">
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go to Dashboard</a>
+        <a class="btn btn-outline-primary" asp-controller="Upload" asp-action="Index">Create Another Quiz</a>
+    </div>
+</section>

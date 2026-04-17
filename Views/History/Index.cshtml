@@ -1,0 +1,119 @@
+@model StudyForgeAI.ViewModels.HistoryIndexViewModel
+@{
+    ViewData["Title"] = "History";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Saved quiz sets</span>
+        <h1>Quiz history</h1>
+    </div>
+    <p class="sf-page-head-copy">Saved quiz sets can be opened again, exported, or regenerated from the original document.</p>
+</section>
+
+<section class="sf-history-summary">
+    <article class="sf-overview-card">
+        <span>Total saved sets</span>
+        <strong>@Model.QuizSets.Count</strong>
+        <small>Saved quiz sets currently in the database.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Total questions</span>
+        <strong>@Model.TotalQuestions</strong>
+        <small>Total number of stored questions.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Average per quiz</span>
+        <strong>@Model.AverageQuestionsPerQuiz.ToString("0.0")</strong>
+        <small>Average question count in the current result set.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Top difficulty</span>
+        <strong>@Model.MostCommonDifficulty</strong>
+        <small>Most common difficulty level in the filtered history.</small>
+    </article>
+</section>
+
+<section class="sf-panel pb-4">
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-lg-5">
+            <label class="form-label" asp-for="SearchTerm">Search</label>
+            <input class="form-control" asp-for="SearchTerm" name="searchTerm" placeholder="Search by quiz title or source file" />
+        </div>
+        <div class="col-md-3 col-lg-2">
+            <label class="form-label" asp-for="Difficulty">Difficulty</label>
+            <select class="form-select" asp-for="Difficulty" name="difficulty">
+                @foreach (var option in Model.DifficultyOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 col-lg-3">
+            <label class="form-label" asp-for="QuestionType">Question type</label>
+            <select class="form-select" asp-for="QuestionType" name="questionType">
+                @foreach (var option in Model.QuestionTypeOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 col-lg-2">
+            <label class="form-label" asp-for="SortBy">Sort by</label>
+            <select class="form-select" asp-for="SortBy" name="sortBy">
+                @foreach (var option in Model.SortOptions)
+                {
+                    <option value="@option">@option</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-12 d-flex justify-content-end gap-2">
+            <button type="submit" class="btn btn-primary">Apply</button>
+            <a class="btn btn-light" asp-action="Index">Reset</a>
+        </div>
+    </form>
+
+    @if (Model.QuizSets.Count == 0)
+    {
+        <div class="sf-empty-state">
+            <h3>No matching quiz sets</h3>
+            <p>Try adjusting the filters or generate a new quiz from the upload page.</p>
+            <a class="btn btn-primary" asp-controller="Upload" asp-action="Index">Generate First Quiz</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table sf-history-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Source</th>
+                        <th>Difficulty</th>
+                        <th>Questions</th>
+                        <th>Created</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var quizSet in Model.QuizSets)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@quizSet.Title</strong>
+                                <div class="text-muted small">@quizSet.QuestionType</div>
+                            </td>
+                            <td>@quizSet.Document?.FileName</td>
+                            <td><span class="sf-badge">@quizSet.Difficulty</span></td>
+                            <td>@quizSet.Questions.Count</td>
+                            <td>@quizSet.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy HH:mm")</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary" asp-controller="Quiz" asp-action="Details" asp-route-id="@quizSet.Id">Open</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

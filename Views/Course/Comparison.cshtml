@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Web Forms vs MVC";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Technology comparison</span>
+        <h1>What matches classic Web Forms topics and what does not</h1>
+    </div>
+    <p class="sf-page-head-copy">This product is built with ASP.NET Core MVC, so some platform concepts map directly while classic Web Forms patterns remain conceptual only.</p>
+</section>
+
+<div class="row g-4 pb-5">
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Strongly covered</h2>
+            <div class="sf-option-list">
+                <div>HTTP request and response flow</div>
+                <div>Routing and controller actions</div>
+                <div>Model binding and validation</div>
+                <div>Razor views and layout composition</div>
+                <div>State via Session, Cookies, TempData, and database persistence</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Not classic Web Forms-specific</h2>
+            <div class="sf-option-list">
+                <div>No ViewState</div>
+                <div>No server controls such as GridView or Repeater</div>
+                <div>No Master Pages in the Web Forms sense, though `_Layout.cshtml` plays a similar role</div>
+                <div>No Themes/Skins subsystem from classic ASP.NET Web Forms</div>
+            </div>
+        </div>
+    </div>
+</div>

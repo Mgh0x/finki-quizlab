@@ -1,0 +1,75 @@
+@model StudyForgeAI.ViewModels.QuizResultViewModel
+@{
+    Layout = null;
+    var orderedQuestions = Model.QuizSet.Questions.OrderBy(x => x.QuestionText).ToList();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@Model.QuizSet.Title - Print Sheet</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="sf-print-page">
+    <main class="sf-print-shell">
+        <section class="sf-print-header">
+            <div>
+                <div class="sf-eyebrow">Printable quiz sheet</div>
+                <h1>@Model.QuizSet.Title</h1>
+                <p>Source: <strong>@Model.QuizSet.Document?.FileName</strong></p>
+            </div>
+            <div class="sf-print-meta">
+                <span>Difficulty: <strong>@Model.QuizSet.Difficulty</strong></span>
+                <span>Type: <strong>@Model.QuizSet.QuestionType</strong></span>
+                <span>Questions: <strong>@orderedQuestions.Count</strong></span>
+            </div>
+        </section>
+
+        <section class="sf-print-toolbar d-print-none">
+            <button type="button" class="btn btn-primary" onclick="window.print()">Print now</button>
+            <a class="btn btn-light" asp-action="Details" asp-route-id="@Model.QuizSet.Id">Back to quiz</a>
+        </section>
+
+        <section class="sf-print-list">
+            @for (var index = 0; index < orderedQuestions.Count; index++)
+            {
+                var question = orderedQuestions[index];
+                <article class="sf-print-question">
+                    <div class="sf-print-question-top">
+                        <strong>Question @(index + 1)</strong>
+                        <span>@question.Difficulty</span>
+                    </div>
+                    <h2>@question.QuestionText</h2>
+                    <ol type="A" class="sf-print-options">
+                        @if (!string.IsNullOrWhiteSpace(question.OptionA))
+                        {
+                            <li>@question.OptionA</li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionB))
+                        {
+                            <li>@question.OptionB</li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionC))
+                        {
+                            <li>@question.OptionC</li>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(question.OptionD))
+                        {
+                            <li>@question.OptionD</li>
+                        }
+                    </ol>
+                    <div class="sf-print-answer">
+                        <strong>Correct answer:</strong> @question.CorrectAnswer
+                    </div>
+                    <div class="sf-print-answer">
+                        <strong>Explanation:</strong> @question.Explanation
+                    </div>
+                </article>
+            }
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<section class="sf-about-final">
+    <section class="sf-about-poster" data-about-stage="true">
+        <div class="sf-about-poster-copy">
+            <span class="sf-about-kicker">FINKI QuizLab</span>
+            <p class="sf-about-lead-in">Document intelligence for faster revision</p>
+            <h1 class="sf-about-headline">
+                Turn dense course PDFs into quiz workflows that feel crisp, modern, and usable.
+            </h1>
+            <p class="sf-about-subcopy">
+                The platform is built around one disciplined loop: extract the right material, ground the generation in
+                source content, and return a revision set that is easier to study, export, print, and revisit.
+            </p>
+
+            <div class="sf-about-actions">
+                <a class="btn btn-primary" asp-controller="Upload" asp-action="Index">Create a quiz</a>
+                <a class="btn btn-light" href="#about-depth">See how it works</a>
+            </div>
+
+            <div class="sf-about-inline-points">
+                <div>
+                    <strong>Grounded output</strong>
+                    <span>Questions stay anchored to extracted source material.</span>
+                </div>
+                <div>
+                    <strong>Continuous study loop</strong>
+                    <span>History, export, print, and regeneration stay connected.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sf-about-poster-stage">
+            <div class="sf-about-orbit sf-about-orbit-one"></div>
+            <div class="sf-about-orbit sf-about-orbit-two"></div>
+
+            <div class="sf-about-stage-card sf-about-stage-card-main" data-about-layer="0.6">
+                <span class="sf-about-mini-kicker">Flow</span>
+                <strong>Upload → Extract → Validate → Generate → Review</strong>
+                <p>One focused product path keeps the experience fast and legible from input to study sheet.</p>
+            </div>
+
+            <div class="sf-about-stage-ribbon sf-about-stage-ribbon-top" data-about-layer="1.1">
+                <span>PDF intake</span>
+                <span>normalized text</span>
+                <span>quiz engine</span>
+            </div>
+
+            <div class="sf-about-stage-ribbon sf-about-stage-ribbon-bottom" data-about-layer="0.8">
+                <span>history</span>
+                <span>export</span>
+                <span>print</span>
+                <span>regenerate</span>
+            </div>
+
+            <div class="sf-about-stage-metrics" data-about-layer="1.35">
+                <div>
+                    <span>Framework</span>
+                    <strong>ASP.NET Core MVC</strong>
+                </div>
+                <div>
+                    <span>Storage</span>
+                    <strong>EF Core + SQLite</strong>
+                </div>
+                <div>
+                    <span>Generation</span>
+                    <strong>Source-aware AI service</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sf-about-marquee" aria-label="Platform capabilities">
+        <div class="sf-about-marquee-track">
+            <span>PDF extraction</span>
+            <span>source-grounded questions</span>
+            <span>history and replay</span>
+            <span>csv json txt export</span>
+            <span>print-ready sheets</span>
+            <span>progressive quiz review</span>
+            <span>PDF extraction</span>
+            <span>source-grounded questions</span>
+            <span>history and replay</span>
+            <span>csv json txt export</span>
+            <span>print-ready sheets</span>
+            <span>progressive quiz review</span>
+        </div>
+    </section>
+
+    <section class="sf-about-depth" id="about-depth">
+        <article class="sf-about-depth-intro">
+            <span class="sf-eyebrow">Platform behavior</span>
+            <h2>Designed to feel like a real study product, not a one-time generator.</h2>
+        </article>
+
+        <div class="sf-about-columns">
+            <section class="sf-about-column">
+                <span class="sf-about-column-label">01</span>
+                <h3>Document handling</h3>
+                <p>PDF uploads move through validation, extraction, cleanup, and structural analysis before generation begins.</p>
+                <ul class="sf-about-list">
+                    <li>Robust intake for course documents</li>
+                    <li>Normalized text before prompting</li>
+                    <li>Cleaner downstream question quality</li>
+                </ul>
+            </section>
+
+            <section class="sf-about-column">
+                <span class="sf-about-column-label">02</span>
+                <h3>Quiz generation</h3>
+                <p>The AI layer is constrained toward source-backed output, structured parsing, and stronger validation of generated questions.</p>
+                <ul class="sf-about-list">
+                    <li>Structured prompt schema</li>
+                    <li>Fallback and parsing safeguards</li>
+                    <li>Extra grounding and evidence checks</li>
+                </ul>
+            </section>
+
+            <section class="sf-about-column">
+                <span class="sf-about-column-label">03</span>
+                <h3>Study workflow</h3>
+                <p>Generated sets are not dead output. They can be reopened, scored, exported, printed, and refreshed inside the same product loop.</p>
+                <ul class="sf-about-list">
+                    <li>Persistent history for reuse</li>
+                    <li>Interactive review with scoring</li>
+                    <li>Export and print for revision sheets</li>
+                </ul>
+            </section>
+        </div>
+    </section>
+
+    <section class="sf-about-signature">
+        <div class="sf-about-signature-copy">
+            <span class="sf-eyebrow">Ownership</span>
+            <h2>Built by Mehmet Gorkem Hanilci for Internet Technologies.</h2>
+            <p>
+                FINKI QuizLab brings together MVC architecture, PDF processing, persistence, and AI-assisted assessment
+                generation in one polished web application.
+            </p>
+        </div>
+        <div class="sf-about-signature-meta">
+            <div>
+                <span>Student</span>
+                <strong>Mehmet Gorkem Hanilci</strong>
+            </div>
+            <div>
+                <span>Index number</span>
+                <strong>241601</strong>
+            </div>
+            <div>
+                <span>Context</span>
+                <strong>Internet Technologies</strong>
+            </div>
+        </div>
+    </section>
+</section>

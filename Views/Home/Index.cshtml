@@ -1,0 +1,212 @@
+@model StudyForgeAI.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="sf-hero sf-hero-home">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+            <div class="sf-hero-copy">
+                <span class="sf-eyebrow">@(Model.IsAuthenticated ? Model.WorkspaceLabel : "Document intelligence")</span>
+                <h1>Turn PDF knowledge into structured quiz sets.</h1>
+                <p>
+                    FINKI QuizLab extracts text from uploaded PDFs, identifies the main concepts,
+                    generates structured questions from the source content, and stores each result for later review.
+                </p>
+                <div class="sf-hero-points">
+                    <div>
+                        <strong>Grounded outputs</strong>
+                        <span>Questions stay tied to the uploaded source instead of drifting into invented facts.</span>
+                    </div>
+                    <div>
+                        <strong>End-to-end workflow</strong>
+                        <span>Upload, generate, review, export, and revisit previous quiz sets from one workspace.</span>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-3">
+                    @if (Model.IsAuthenticated)
+                    {
+                        <a class="btn btn-primary btn-lg" asp-controller="Upload" asp-action="Index">Upload a PDF</a>
+                        <a class="btn btn-outline-primary btn-lg" asp-controller="History" asp-action="Index">Browse History</a>
+                        <a class="btn btn-light btn-lg" asp-controller="Course" asp-action="Index">Open Insights</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Create Account</a>
+                        <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Login">Sign In</a>
+                        <a class="btn btn-light btn-lg" asp-controller="ProjectInfo" asp-action="Index">Learn More</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="sf-hero-stage">
+                <div class="sf-hero-stage-orbit sf-hero-stage-orbit-one"></div>
+                <div class="sf-hero-stage-orbit sf-hero-stage-orbit-two"></div>
+                <div class="sf-hero-stage-core">
+                    <span class="sf-eyebrow">Workflow</span>
+                    <h2>From document to revision set in a single loop</h2>
+                    <div class="sf-hero-stage-flow">
+                        <span>Upload</span>
+                        <span>Extract</span>
+                        <span>Generate</span>
+                        <span>Review</span>
+                    </div>
+                </div>
+                <div class="sf-hero-stage-stack">
+                    @foreach (var highlight in Model.Highlights)
+                    {
+                        <div class="sf-mini-metric">
+                            <span>@highlight.Label</span>
+                            <strong>@highlight.Value</strong>
+                            <small>@highlight.SupportingText</small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="sf-stats-grid">
+    <article class="sf-stat-card">
+        <span>@(Model.IsAuthenticated ? "Documents processed" : "Documents ready")</span>
+        <strong>@Model.TotalDocuments</strong>
+    </article>
+    <article class="sf-stat-card">
+        <span>@(Model.IsAuthenticated ? "Quiz sets created" : "Quiz sets created")</span>
+        <strong>@Model.TotalQuizSets</strong>
+    </article>
+    <article class="sf-stat-card">
+        <span>@(Model.IsAuthenticated ? "Questions stored" : "Questions available")</span>
+        <strong>@Model.TotalQuestions</strong>
+    </article>
+    <article class="sf-stat-card">
+        <span>@(Model.IsAuthenticated ? "Average questions / quiz" : "Average questions / set")</span>
+        <strong>@Model.AverageQuestionsPerQuiz.ToString("0.0")</strong>
+    </article>
+</section>
+
+<section class="row g-4 pb-5">
+    <div class="col-xl-7">
+        <div class="sf-panel">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>@(Model.IsAuthenticated ? "Recent activity" : "Workspace preview")</h2>
+                    <p>@(Model.IsAuthenticated ? "The latest quiz sets generated from uploaded PDF sources." : "Sign in to unlock private history, exports, and regeneration across your own documents.")</p>
+                </div>
+                <a asp-controller="History" asp-action="Index">View all</a>
+            </div>
+
+            @if (Model.RecentQuizSets.Count == 0)
+            {
+                <div class="sf-empty-state">
+                    <h3>@(Model.IsAuthenticated ? "No quizzes yet" : "No active session yet")</h3>
+                    <p>@(Model.IsAuthenticated ? "Upload your first PDF to create a study set from the document content." : "Create an account to start a private workspace for PDF uploads, quiz generation, and saved history.")</p>
+                    <a class="btn btn-primary" asp-controller="@(Model.IsAuthenticated ? "Upload" : "Account")" asp-action="@(Model.IsAuthenticated ? "Index" : "Register")">@(Model.IsAuthenticated ? "Start with Upload" : "Create Account")</a>
+                </div>
+            }
+            else
+            {
+                <div class="sf-activity-list">
+                    @foreach (var quiz in Model.RecentQuizSets)
+                    {
+                        <a class="sf-activity-item" asp-controller="Quiz" asp-action="Details" asp-route-id="@quiz.Id">
+                            <div>
+                                <h3>@quiz.Title</h3>
+                                <p>@quiz.FileName</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="sf-badge">@quiz.Difficulty</span>
+                                <small>@quiz.QuestionCount questions</small>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-xl-5">
+        <div class="sf-panel">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Application structure</h2>
+                    <p>Core capabilities available in the current workspace.</p>
+                </div>
+            </div>
+            <ul class="sf-feature-list sf-feature-list-tight">
+                <li>Layered MVC architecture with clean service boundaries and EF Core persistence.</li>
+                <li>Source-grounded question generation with validation, retries, and local fallback support.</li>
+                <li>Source-aware topic analysis that surfaces the strongest concepts in each document.</li>
+                <li>Reusable history, regeneration flow, and export support for fast review cycles.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="row g-4 pb-5">
+    <div class="col-lg-5">
+        <div class="sf-panel h-100">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Most used source files</h2>
+                    <p>Documents that currently have the most quiz sets.</p>
+                </div>
+            </div>
+
+            @if (Model.TopSources.Count == 0)
+            {
+                <div class="sf-empty-inline">
+                    Upload a PDF to start building the study archive.
+                </div>
+            }
+            else
+            {
+                <div class="sf-source-stack">
+                    @foreach (var source in Model.TopSources)
+                    {
+                        <div class="sf-source-card">
+                            <div>
+                                <strong>@source.FileName</strong>
+                                <small>@source.QuestionCount questions generated</small>
+                            </div>
+                            <span class="sf-badge">@source.QuizSetCount sets</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="sf-panel h-100">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Platform snapshot</h2>
+                    <p>High-level signals about how the workspace is currently being used.</p>
+                </div>
+            </div>
+            <div class="sf-checklist-grid">
+                <div class="sf-checklist-item">
+                    <strong>Real workflow</strong>
+                    <p>Upload, extraction, AI generation, persistence, history, and export are all connected.</p>
+                </div>
+                <div class="sf-checklist-item">
+                    <strong>MVC alignment</strong>
+                    <p>Controllers, models, services, data layer, and Razor views are clearly separated.</p>
+                </div>
+                <div class="sf-checklist-item">
+                    <strong>Source fidelity</strong>
+                    <p>Uploaded PDFs can be transformed into revision-ready question sets without leaving the source material.</p>
+                </div>
+                <div class="sf-checklist-item">
+                    <strong>Extensible base</strong>
+                    <p>The app is ready for future accounts, topic banks, and richer export formats.</p>
+                </div>
+            </div>
+            <div class="sf-inline-meta">
+                <span>Latest quiz:</span>
+                <strong>@(Model.LatestQuizCreatedAt?.ToLocalTime().ToString("dd MMM yyyy HH:mm") ?? "No quiz generated yet")</strong>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,52 @@
+@model StudyForgeAI.ViewModels.RequestDiagnosticsViewModel
+@{
+    ViewData["Title"] = "Communication on the Web";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">HTTP communication</span>
+        <h1>Inspect the live request reaching the MVC app</h1>
+    </div>
+    <p class="sf-page-head-copy">Inspect request metadata, route access, query strings, and headers reaching the live web application.</p>
+</section>
+
+<div class="sf-panel mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-8">
+            <label class="form-label" for="topic">Query string example</label>
+            <input class="form-control" id="topic" name="topic" value="@Model.QueryTopic" placeholder="Try typing MVC or HTTP" />
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100" type="submit">Send GET Request</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-4 pb-5">
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Request summary</h2>
+            <div class="sf-option-list">
+                <div><strong>Method:</strong> @Model.Method</div>
+                <div><strong>Scheme:</strong> @Model.Scheme</div>
+                <div><strong>Host:</strong> @Model.Host</div>
+                <div><strong>Path:</strong> @Model.Path</div>
+                <div><strong>Query string:</strong> @Model.QueryString</div>
+                <div><strong>Query value:</strong> @(string.IsNullOrWhiteSpace(Model.QueryTopic) ? "(empty)" : Model.QueryTopic)</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="sf-panel">
+            <h2>Headers</h2>
+            <div class="sf-option-list">
+                <div><strong>User-Agent:</strong> @Model.UserAgent</div>
+                @foreach (var header in Model.Headers)
+                {
+                    <div><strong>@header.Key:</strong> @header.Value</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

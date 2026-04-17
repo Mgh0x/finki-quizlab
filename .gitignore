@@ -1,0 +1,25 @@
+# Build artifacts
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+*.err.log
+*.out.log
+
+# Local database and runtime data
+App_Data/studyforge.db
+App_Data/studyforge.db-shm
+App_Data/studyforge.db-wal
+App_Data/uploads/
+App_Data/*.log
+
+# OS files
+Thumbs.db
+Desktop.ini
+

@@ -1,0 +1,104 @@
+@model StudyForgeAI.ViewModels.AccountOverviewViewModel
+@{
+    ViewData["Title"] = "Account";
+}
+
+<section class="sf-page-head">
+    <div>
+        <span class="sf-eyebrow">Account</span>
+        <h1>@Model.FullName</h1>
+    </div>
+    <p class="sf-page-head-copy">Manage your personal workspace, review activity volume, and keep track of recent source files.</p>
+</section>
+
+<section class="sf-history-summary">
+    <article class="sf-overview-card">
+        <span>Email</span>
+        <strong>@Model.Email.ToLowerInvariant()</strong>
+        <small>Primary sign-in address for this workspace.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Documents</span>
+        <strong>@Model.TotalDocuments</strong>
+        <small>PDF sources uploaded to your account.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Quiz sets</span>
+        <strong>@Model.TotalQuizSets</strong>
+        <small>Saved generations currently tied to your account.</small>
+    </article>
+    <article class="sf-overview-card">
+        <span>Questions stored</span>
+        <strong>@Model.TotalQuestions</strong>
+        <small>Total number of questions available for review and export.</small>
+    </article>
+</section>
+
+<section class="row g-4 pb-5">
+    <div class="col-lg-7">
+        <div class="sf-panel">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Workspace status</h2>
+                    <p>Account-level information for your current FINKI QuizLab session.</p>
+                </div>
+            </div>
+            <div class="sf-option-list">
+                <div><strong>Joined:</strong> @Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</div>
+                <div><strong>Last sign-in:</strong> @(Model.LastLoginAt?.ToLocalTime().ToString("dd MMM yyyy HH:mm") ?? "First session")</div>
+                <div><strong>Last password change:</strong> @(Model.LastPasswordChangedAt?.ToLocalTime().ToString("dd MMM yyyy HH:mm") ?? "Not recorded yet")</div>
+                <div><strong>Last profile update:</strong> @Model.UpdatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</div>
+                <div><strong>Password reset requested:</strong> @(Model.PasswordResetRequestedAt?.ToLocalTime().ToString("dd MMM yyyy HH:mm") ?? "No recent request")</div>
+                <div><strong>Security status:</strong> @(Model.IsLockedOut ? $"Temporarily locked until {Model.LockoutEndUtc?.ToLocalTime():dd MMM yyyy HH:mm}" : "Active and available")</div>
+                <div><strong>Private workspace:</strong> Your uploaded documents and generated quiz sets are visible only inside this account.</div>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a class="btn btn-primary" asp-controller="Upload" asp-action="Index">Upload New PDF</a>
+                <a class="btn btn-outline-primary" asp-controller="History" asp-action="Index">Open History</a>
+                <a class="btn btn-outline-primary" asp-action="EditProfile">Edit Profile</a>
+                <a class="btn btn-outline-primary" asp-action="ChangePassword">Change Password</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="sf-panel h-100">
+            <div class="sf-panel-header">
+                <div>
+                    <h2>Security and recent sources</h2>
+                    <p>Workspace activity and document access at a glance.</p>
+                </div>
+            </div>
+            <div class="sf-option-list mb-4">
+                <div>
+                    <strong>Password strength policy</strong>
+                    Use uppercase, lowercase, and a number to meet the current account policy.
+                </div>
+                <div>
+                    <strong>Lockout protection</strong>
+                    Repeated failed sign-in attempts temporarily lock the account to protect access.
+                </div>
+            </div>
+            @if (Model.RecentSources.Count == 0)
+            {
+                <div class="sf-empty-inline">
+                    No uploads yet. Add your first PDF to begin building your private quiz library.
+                </div>
+            }
+            else
+            {
+                <div class="sf-source-stack">
+                    @foreach (var source in Model.RecentSources)
+                    {
+                        <div class="sf-source-card">
+                            <div>
+                                <strong>@source</strong>
+                                <small>Stored in your account workspace</small>
+                            </div>
+                            <span class="sf-badge">Saved</span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>
